@@ -13,7 +13,6 @@ class NewsApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    log('message');
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
