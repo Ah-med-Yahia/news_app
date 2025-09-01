@@ -3,7 +3,9 @@ import 'package:news_app/categories/category_item.dart';
 import 'package:news_app/models/category_model.dart';
 
 class CategoriesView extends StatelessWidget {
-  const CategoriesView({super.key});
+  const CategoriesView({super.key, required this.onCategorySelected});
+
+  final void Function(CategoryModel) onCategorySelected;
 
   @override
   Widget build(BuildContext context) {
@@ -19,10 +21,12 @@ class CategoriesView extends StatelessWidget {
           Expanded(
             child: ListView.separated(
               padding: EdgeInsets.only(top: 16),
-              itemBuilder: (_, index) =>
-                  InkWell(onTap: () {
-                    
-                  },child: CategoryItem(category:CategoryModel.categories[index] , )),
+              itemBuilder: (_, index) => InkWell(
+                onTap: () {
+                  onCategorySelected(CategoryModel.categories[index]);
+                },
+                child: CategoryItem(category: CategoryModel.categories[index]),
+              ),
               separatorBuilder: (_, __) => SizedBox(height: 16),
               itemCount: CategoryModel.categories.length,
             ),

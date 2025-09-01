@@ -6,4 +6,5 @@ class AppAssets {
   static const String healthBackground = "assets/images/helth.png";
   static const String entertainmentBackground = "assets/images/entertainment.png";
   static const String businessBackground = "assets/images/busniess.png";
+  static const String homeIcon = "assets/icons/home_icon.svg";
 }
