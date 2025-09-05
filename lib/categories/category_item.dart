@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:news_app/models/category_model.dart';
 
 class CategoryItem extends StatelessWidget {
-  const CategoryItem({super.key,required this.category});
+  const CategoryItem({super.key, required this.category});
 
   final CategoryModel category;
 

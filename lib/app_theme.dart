@@ -38,13 +38,13 @@ class AppTheme {
       labelLarge: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.bold,
-        color: white
+        color: white,
       ),
       labelSmall: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w500,
-        color: grey
-      )
+        color: grey,
+      ),
     ),
   );
 }

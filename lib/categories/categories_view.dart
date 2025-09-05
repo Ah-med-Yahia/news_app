@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:news_app/categories/category_item.dart';
 import 'package:news_app/models/category_model.dart';
@@ -9,6 +11,7 @@ class CategoriesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    log('in categories view');
     return Padding(
       padding: const EdgeInsets.only(top: 16, right: 16, left: 16),
       child: Column(

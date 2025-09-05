@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:news_app/app_assets.dart';
@@ -10,6 +12,7 @@ class HomeDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    log('in drawer');
     TextTheme textTheme = Theme.of(context).textTheme;
     Size screenSize = MediaQuery.sizeOf(context);
     return Container(
@@ -31,7 +34,7 @@ class HomeDrawer extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsetsGeometry.all(16),
+            padding: EdgeInsets.all(16),
             child: InkWell(
               onTap: () {
                 onGotoHome();

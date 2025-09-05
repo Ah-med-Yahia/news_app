@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/models/source_model.dart';
+import 'package:news_app/models/sources_response/source.dart';
 
 class TabItem extends StatelessWidget {
   const TabItem({super.key, required this.source, required this.isSelected});
 
-  final SourceModel source;
+  final Source source;
   final bool isSelected;
 
   @override
@@ -12,7 +12,7 @@ class TabItem extends StatelessWidget {
     TextTheme textTheme = Theme.of(context).textTheme;
 
     return Text(
-      source.name,
+      source.name!,
       style: isSelected ? textTheme.titleMedium : textTheme.titleSmall,
     );
   }

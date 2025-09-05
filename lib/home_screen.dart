@@ -21,7 +21,8 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Text(selectedCategory == null ? 'Home' : selectedCategory!.name),
       ),
-      drawer: HomeDrawer(onGotoHome: resetSelectedCategory,),
+      drawer: HomeDrawer(onGotoHome: resetSelectedCategory),
+      
       body: selectedCategory == null
           ? CategoriesView(onCategorySelected: onCategorySelected)
           : NewsView(categoryId: selectedCategory!.id),
