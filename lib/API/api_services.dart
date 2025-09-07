@@ -16,13 +16,28 @@ class APIService {
     return SourcesResponse.fromJson(json);
   }
 
-  static Future<NewsResponse> getNews(String sourceId) async {
+  static Future<NewsResponse> getNews(
+    String sourceId, {
+    required int pageNum,
+  }) async {
     Uri uri = Uri.https(ApiConstants.domainName, ApiConstants.newsEndPoint, {
       'apiKey': ApiConstants.apiKey,
       'sources': sourceId,
+      'page': pageNum.toString(),
+      'pageSize': '5',
     });
-    http.Response response=await http.get(uri);
-    Map<String, dynamic> json=jsonDecode(response.body);
+    http.Response response = await http.get(uri);
+    Map<String, dynamic> json = jsonDecode(response.body);
+    return NewsResponse.fromJson(json);
+  }
+
+  static Future<NewsResponse> serach(String query) async {
+    Uri uri = Uri.https(ApiConstants.domainName, ApiConstants.newsEndPoint, {
+      'apiKey': ApiConstants.apiKey,
+      'q': query,
+    });
+    http.Response response = await http.get(uri);
+    Map<String, dynamic> json = jsonDecode(response.body);
     return NewsResponse.fromJson(json);
   }
 }
